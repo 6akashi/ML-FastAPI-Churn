@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0 -- C:\ml\churn\ML-FastAPI-Churn\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\ml\churn\ML-FastAPI-Churn
+plugins: anyio-4.13.0
+collecting ... collected 2 items
+
+tests/test_integration.py::test_full_ml_workflow PASSED                  [ 50%]
+tests/test_integration.py::test_train_invalid_model_type PASSED          [100%]
+
+============================== warnings summary ===============================
+tests/test_integration.py::test_full_ml_workflow
+  C:\ml\churn\ML-FastAPI-Churn\app\services\PredictionService.py:28: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    input_df = pd.DataFrame([item.dict() for item in data_list])
+
+tests/test_integration.py::test_train_invalid_model_type
+  C:\ml\churn\ML-FastAPI-Churn\app\core\exceptions.py:18: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    ).dict()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 2 passed, 2 warnings in 0.13s ========================

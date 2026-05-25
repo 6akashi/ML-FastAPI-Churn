@@ -181,5 +181,62 @@
         },
         "timestamp": "2026-03-26 00:07:25.594324",
         "status": "Trained"
+    },
+    {
+        "id": 14,
+        "model_name": "churn_v14",
+        "model_type": "logistic_regression",
+        "hyperparameters": {
+            "C": 0.5,
+            "max_iter": 1000
+        },
+        "metrics": {
+            "accuracy": 0.7875,
+            "f1-score": 0.023
+        },
+        "timestamp": "2026-05-26 01:58:41.760644",
+        "status": "Trained"
+    },
+    {
+        "id": 15,
+        "model_name": "churn_v15",
+        "model_type": "logistic_regression",
+        "hyperparameters": {
+            "C": 0.1
+        },
+        "metrics": {
+            "accuracy": 0.7925,
+            "f1-score": 0.0235
+        },
+        "timestamp": "2026-05-26 02:12:25.297282",
+        "status": "Trained"
+    },
+    {
+        "id": 16,
+        "model_name": "churn_v16",
+        "model_type": "logistic_regression",
+        "hyperparameters": {
+            "C": 0.1
+        },
+        "metrics": {
+            "accuracy": 0.7925,
+            "f1-score": 0.0235
+        },
+        "timestamp": "2026-05-26 02:13:31.503167",
+        "status": "Trained"
+    },
+    {
+        "id": 17,
+        "model_name": "churn_v17",
+        "model_type": "logistic_regression",
+        "hyperparameters": {
+            "C": 0.1
+        },
+        "metrics": {
+            "accuracy": 0.7925,
+            "f1-score": 0.0235
+        },
+        "timestamp": "2026-05-26 02:15:02.702603",
+        "status": "Trained"
     }
 ]

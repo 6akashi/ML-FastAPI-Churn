@@ -25,7 +25,7 @@ class PredictionService:
       
             data_list = [features] if isinstance(features, FeatureVectorChurn) else features
             logger.info(f"Запрос на предсказание для {len(data_list)} объектов")
-            input_df = pd.DataFrame([item.dict() for item in data_list])
+            input_df = pd.DataFrame([item.model_dump() for item in data_list])
 
             try:
            

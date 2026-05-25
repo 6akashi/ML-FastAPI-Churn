@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 
+from app.core.config import DATASET_PATH
 from app.services.ChurnDatasetModule import ChurnDatasetModule
 
 
@@ -7,14 +8,14 @@ router = APIRouter(prefix="/dataset", tags=["Dataset info"])
 
 data_loader = ChurnDatasetModule()
 
-@router.get("/dataset/info")
+@router.get("/info")
 def get_dataset_info():
-      data_loader.load_from_csv("data/churn_dataset.csv")
+      data_loader.load_from_csv(DATASET_PATH)
       return data_loader.get_info()
 
-@router.get("/dataset/split-info")
+@router.get("/split-info")
 def dataset_split_info():
-      data_loader.load_from_csv("data/churn_dataset.csv")
+      data_loader.load_from_csv(DATASET_PATH)
       X_train, X_test, y_train, y_test, y, num_features, cat_features = data_loader.split_data()
 
       return {

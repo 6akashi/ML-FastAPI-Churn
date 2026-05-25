@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сервис прогнозирования оттока (Churn)</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>🚀 Churn Prediction Service</h1>
+        <nav>
+            <a href="#health">Статус</a>
+            <a href="#dataset">Датасет</a>
+            <a href="#train">Обучение</a>
+            <a href="#status">Модель</a>
+            <a href="#history">История</a>
+            <a href="#schema">Признаки</a>
+            <a href="#predict">Предсказание</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Health -->
+        <section id="health">
+            <h2>🩺 Состояние сервиса</h2>
+            <div id="health-content" class="card">
+                <div class="loader">Загрузка...</div>
+            </div>
+        </section>
+
+        <!-- Dataset Info -->
+        <section id="dataset">
+            <h2>📊 Информация о датасете</h2>
+            <div id="dataset-info" class="card">
+                <div class="loader">Загрузка...</div>
+            </div>
+            <button onclick="loadDatasetSplit()">Показать разбиение датасета</button>
+            <div id="dataset-split" class="card hidden"></div>
+        </section>
+
+        <!-- Training -->
+        <section id="train">
+            <h2>⚙️ Обучение модели</h2>
+            <form id="train-form" class="card">
+                <label>Тип модели:
+                    <select name="model_type">
+                        <option value="logistic_regression">Логистическая регрессия</option>
+                        <option value="random_forest">Случайный лес</option>
+                    </select>
+                </label>
+                <label>Гиперпараметры (JSON):
+                    <textarea name="hyperparameters" rows="4">{"C": 0.5, "max_iter": 1000}</textarea>
+                </label>
+                <button type="submit">🚀 Обучить</button>
+            </form>
+            <div id="train-result" class="card hidden"></div>
+        </section>
+
+        <!-- Model Status -->
+        <section id="status">
+            <h2>📋 Состояние текущей модели</h2>
+            <div id="status-content" class="card">
+                <div class="loader">Загрузка...</div>
+            </div>
+        </section>
+
+        <!-- Training History -->
+        <section id="history">
+            <h2>📜 История обучений</h2>
+            <div id="history-content" class="card">
+                <div class="loader">Загрузка...</div>
+            </div>
+        </section>
+
+        <!-- Feature Schema -->
+        <section id="schema">
+            <h2>📐 Схема признаков</h2>
+            <div id="schema-content" class="card">
+                <div class="loader">Загрузка...</div>
+            </div>
+        </section>
+
+        <!-- Predict -->
+        <section id="predict">
+            <h2>🔮 Одиночное предсказание</h2>
+            <form id="predict-form" class="card">
+                <div class="fields-grid">
+                    <label>Ежемесячная плата: <input name="monthly_fee" type="number" step="0.01" value="29.99"
+                            required></label>
+                    <label>Часы использования: <input name="usage_hours" type="number" step="0.01" value="20.0"
+                            required></label>
+                    <label>Обращения в поддержку: <input name="support_requests" type="number" value="1"
+                            required></label>
+                    <label>Возраст аккаунта (мес.): <input name="account_age_months" type="number" value="12"
+                            required></label>
+                    <label>Неудачных платежей: <input name="failed_payments" type="number" value="0" required></label>
+                    <label>Регион:
+                        <select name="region">
+                            <option>america</option>
+                            <option>europe</option>
+                            <option>asia</option>
+                            <option>africa</option>
+                        </select>
+                    </label>
+                    <label>Тип устройства:
+                        <select name="device_type">
+                            <option>mobile</option>
+                            <option>desktop</option>
+                            <option>tablet</option>
+                        </select>
+                    </label>
+                    <label>Способ оплаты:
+                        <select name="payment_method">
+                            <option>card</option>
+                            <option>paypal</option>
+                            <option>crypto</option>
+                        </select>
+                    </label>
+                    <label>Автоплатёж:
+                        <select name="autopay_enabled">
+                            <option value="1">Да</option>
+                            <option value="0">Нет</option>
+                        </select>
+                    </label>
+                </div>
+                <button type="submit">🔮 Предсказать</button>
+            </form>
+            <div id="predict-result" class="card hidden"></div>
+
+            <h2>📦 Пакетное предсказание</h2>
+            <form id="batch-form" class="card">
+                <label>JSON-массив признаков:
+                    <textarea name="batch"
+                        rows="6">[{"monthly_fee": 29.99, "usage_hours": 20.0, "support_requests": 1, "account_age_months": 12, "failed_payments": 0, "region": "america", "device_type": "mobile", "payment_method": "card", "autopay_enabled": 1}]</textarea>
+                </label>
+                <button type="submit">🔮 Пакетный расчёт</button>
+            </form>
+            <div id="batch-result" class="card hidden"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Churn Prediction Service v1.0.0</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

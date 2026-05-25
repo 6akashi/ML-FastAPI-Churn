@@ -1,2 +1,41 @@
+# Python
 __pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+
+# Storage (models, training history)
+storage/*.joblib
+storage/*.json
+
+# Dataset
+data/*.csv
+data/*.csv~*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
 .pytest_cache/
+htmlcov/
+.coverage
+*.log

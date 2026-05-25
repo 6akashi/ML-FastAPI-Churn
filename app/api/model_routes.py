@@ -4,6 +4,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Request
 
 
+from app.core.config import DATASET_PATH
 from app.core.dependencies import get_training_service
 from app.errors.ErrorResponse import ErrorResponse
 from app.models.HistoryRecord import HistoryRecord
@@ -49,7 +50,7 @@ data_loader = ChurnDatasetModule()
             }     
     )
 def model_train(request: Request, config: TrainingConfigChurn, service: TrainingService = Depends(get_training_service)):
-      data_loader.load_from_csv("data/churn_dataset.csv")
+      data_loader.load_from_csv(DATASET_PATH)
       model = service.run_training_pipeline(data_loader.data, config)
       
       repo = StorageRepository()
@@ -91,7 +92,7 @@ def get_model_status(request: Request):
         "metrics": request.app.state.model.metrics
     }
 
-@router.get("/model/schema")
+@router.get("/schema")
 def get_feature_churn():
      return {
             "monthly_fee": "float",
@@ -105,7 +106,7 @@ def get_feature_churn():
             "autopay_enabled": "int",
      }
 
-@router.get("/model/metrics")
+@router.get("/metrics")
 def get_model_history(model_type: Optional[str] = None):
     repo = StorageRepository()
     history = repo.get_history()
