@@ -1,24 +1,39 @@
-# Используем легковесный образ Python
-FROM python:3.10-slim
+# === Билд-стадия ===
+FROM python:3.12-slim AS builder
 
-# Устанавливаем рабочую директорию
-WORKDIR /code
+WORKDIR /build
 
-# Копируем файл зависимостей
+# Устанавливаем системные зависимости (если нужны для numpy/scikit-learn)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Копируем и устанавливаем зависимости
 COPY requirements.txt .
+RUN pip install --no-cache-dir --user -r requirements.txt
 
-# Устанавливаем библиотеки (без кэша, чтобы образ был меньше)
-RUN pip install --no-cache-dir -r requirements.txt
+# === Финальная стадия ===
+FROM python:3.12-slim
 
-# Копируем всё содержимое проекта в папку /code
-COPY . .
+WORKDIR /app
 
-# Создаем папку для моделей и данных (на случай, если репозиторий не создаст)
+# Копируем установленные пакеты из билд-стадии
+COPY --from=builder /root/.local /root/.local
+
+# Добавляем пользовательские бинарники в PATH
+ENV PATH=/root/.local/bin:$PATH
+
+# Копируем исходный код проекта
+COPY app/ app/
+COPY static/ static/
+COPY data/ data/
+COPY storage/ storage/
+
+# Создаём необходимые папки (на случай, если data/storage пустые)
 RUN mkdir -p storage data
 
-# Открываем порт 8000
+# Открываем порт
 EXPOSE 8000
 
-# Запускаем приложение через модуль (флаг -m)
-# Мы указываем app.main:app, потому что main.py лежит в папке app/
+# Запускаем сервер
 CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

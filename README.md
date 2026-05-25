@@ -4,7 +4,7 @@
 
 ## 🧱 Стек
 
-- **Backend:** Python 3.10+, FastAPI, scikit-learn, pandas
+- **Backend:** Python 3.12, FastAPI, scikit-learn, pandas
 - **Frontend:** HTML + CSS + JavaScript (чистый, без фреймворков)
 - **Модели:** Logistic Regression, Random Forest
 - **Контейнеризация:** Docker
@@ -51,9 +51,21 @@ uvicorn app.main:app --reload
 ### Через Docker
 
 ```bash
+# Сборка образа (может занять 2-3 минуты)
 docker build -t churn-app .
+
+# Запуск контейнера
 docker run -p 8000:8000 churn-app
 ```
+
+Сервер будет доступен: **http://localhost:8000**
+
+> **Важно:** В образ копируется содержимое папок `data/` и `storage/`.  
+> Если у тебя нет `data/churn_dataset.csv` в контексте сборки — обучение модели будет недоступно.  
+> Скопируй датасет в `data/` перед сборкой или смонтируй том:
+> ```bash
+> docker run -p 8000:8000 -v /путь/к/data:/app/data churn-app
+> ```
 
 ## 🔌 API Endpoints
 
